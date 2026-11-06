@@ -16,6 +16,10 @@
         "is-main-game":{
           "type": "boolean",
           "default": false
+        },
+        "is-test":{
+          "type": "boolean",
+          "default": false
         }
       }
     },
