@@ -25,7 +25,6 @@ export interface BaseTestSpec {
 
 	results?: { format: "tap"; filename: string }
 }
-;
 
 export interface SaveTestSpec extends BaseTestSpec {
 	save: string
@@ -117,7 +116,7 @@ export async function discoverTestSpecs(modUri:URI, fs:typeof fsAccessor) {
 	}
 }
 
-export type TestRunInterface = Pick<TestRun, "started"|"failed"|"errored"|"passed"|"appendOutput">;
+export type TestRunInterface = Pick<TestRun, "started"|"failed"|"errored"|"skipped"|"passed"|"appendOutput">;
 
 export async function runTestSpec(activeVersion:ActiveFactorioVersion|undefined, fs:typeof fsAccessor, item: TestItem, run:TestRunInterface, newChild: (parent:TestItem, id:string, label:string)=>TestItem, suiteConfig:TestSpec, match?:string) {
 	run.started(item);

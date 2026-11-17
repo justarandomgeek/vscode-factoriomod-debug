@@ -124,8 +124,15 @@ program.command("test <factorioPath>")
 				console.log("failed", fullTestID(test));
 				passed = false;
 			},
+			skipped(test) {
+				console.log("skipped", fullTestID(test));
+			},
 			appendOutput(output, location, test) {
-				//console.log("output", output, location, test);
+				if (test) {
+					console.log("testoutput", fullTestID(test), output);
+				} else {
+					console.log("output", output);
+				}
 			},
 		};
 		const newChild = (parent:TestItem|undefined, id:string, label:string):TestItem=>{

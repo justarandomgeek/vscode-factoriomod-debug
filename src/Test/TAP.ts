@@ -2,13 +2,14 @@ import type { Plan, Result, EventLog} from "tap-parser";
 import assert from 'assert';
 import type * as vscode from 'vscode';
 
-export function tapToTestItems(tap: EventLog, item: vscode.TestItem, run:Pick<vscode.TestRun, "started"|"failed"|"passed">, newChild: (parent:vscode.TestItem, id:string, label:string)=>vscode.TestItem) {
+export function tapToTestItems(tap: EventLog, item: vscode.TestItem, run:Pick<vscode.TestRun, "started"|"failed"|"passed"|"skipped"|"appendOutput">, newChild: (parent:vscode.TestItem, id:string, label:string)=>vscode.TestItem) {
 	item.children.replace([]);
 	for (let i = 0; i < tap.length; i++) {
 		const tapEvent = tap[i];
 		switch (tapEvent[0]) {
 			case "plan":
 				const plan = tapEvent[1] as Plan;
+				run.appendOutput(plan.comment, undefined, item);
 				break;
 			case "child":
 				{
@@ -20,10 +21,12 @@ export function tapToTestItems(tap: EventLog, item: vscode.TestItem, run:Pick<vs
 					run.started(tapItem);
 					tapToTestItems(child, tapItem, run, newChild);
 
-					if (result.ok) {
+					if (result.skip) {
+						run.skipped(tapItem);
+					} else if (result.ok) {
 						run.passed(tapItem);
 					} else {
-						run.failed(tapItem, { message: "" });
+						run.failed(tapItem, { message: result.tapError ?? "" });
 					}
 				}
 				break;
@@ -33,10 +36,12 @@ export function tapToTestItems(tap: EventLog, item: vscode.TestItem, run:Pick<vs
 
 					const tapItem = newChild(item, result.id.toString(), result.name);
 					run.started(tapItem);
-					if (result.ok) {
+					if (result.skip) {
+						run.skipped(tapItem);
+					} else if (result.ok) {
 						run.passed(tapItem);
 					} else {
-						run.failed(tapItem, { message: "" });
+						run.failed(tapItem, { message: result.tapError ?? "" });
 					}
 				}
 				break;
