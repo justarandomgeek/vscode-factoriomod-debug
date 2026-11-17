@@ -43,7 +43,7 @@
   "devDependencies": {
     "@inquirer/input": "^5.2.0",
     "@inquirer/password": "^5.3.0",
-    "@stylistic/eslint-plugin": "^5.10.0",
+    "@stylistic/eslint-plugin": "^6.0.1",
     "@types/archiver": "^8.0.0",
     "@types/dateformat": "^5.0.3",
     "@types/ini": "^4.1.1",
