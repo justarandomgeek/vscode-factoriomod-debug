@@ -3,8 +3,17 @@
 [<img height='36' style='border:0px;height:36px;' src='https://az743702.vo.msecnd.net/cdn/kofi2.png?v=2' border='0' alt='Buy Me a Coffee at ko-fi.com'/>](https://ko-fi.com/X8X41IE4T)
 
 ## 2.1.10
+* Lua Library package
+  * *IMPORTANT* All sumneko/luals users should migrate to emmylua. Support for sumneko/luals will be dropped completely in a near future version, and may already be broken in some areas.
 * Debugger:
   * automatically pass `configPath` from version info as `--config` unless it would conflict with launch config
+* Test Runner:
+  * define mod tests using `tests.json` manifest next to `info.json` listing the scenarios/saves to run
+  * supports globs for scenario within same mod, and for saves from mod root
+  * options to adjust enabled mods/mod settings before each run
+  * optionaly load TAP result file from script-outputs for each run
+  * populate VSCode Test Explorer panel with discovered mod tests in workspace
+  * basic CLI test runner
 * VSCode:
   * modernized webview editors
 
@@ -39,7 +48,7 @@
 
 ## 2.1.5
 * Debugger:
-  * added `hoodDebugConsole` launch option (Factorio >= 2.1.10)
+  * added `hookDebugConsole` launch option (Factorio >= 2.1.10)
 * Lua Library package:
   * *IMPORTANT* All sumneko/luals users should migrate to emmylua. Support for sumneko/luals will be dropped completely in a near future version, and may already be broken in some areas.
   * more spacers in generated typedefs for emmylua
